@@ -195,6 +195,55 @@ directly instead of working mod M. This is the argument of Theorem C in the
 with relative error O(e^{−cs}), and the lemma above handles the singular
 series. The result is #{n ≤ x : G(n) < x^{1/(10s)}/2} ≪ (e^{−cs} + o(1))x. □
 
+## The deficit at its natural scale: a limit law (numerical, conjectural)
+
+*Added 23 December 2026.* Write V(n) = √2·(√n − G(n)) / (n^{1/4} log n).
+The Poisson model (Tong, hexagon:2611.01517v2, §8; Malek, hexagon:2612.00213, §6)
+counts witnesses m = pq with p near √n. It predicts
+
+    P(V(n) > v) → e^{−v²}   (n uniform in [X, 2X], X → ∞),
+
+or equivalently, with H = u·X^{1/4} log X,
+
+    #{n ∈ [X,2X] : G(n) ≥ √n − H} / X → F(u) = 1 − ∫_1^2 exp(−2u²/√t) dt.
+
+As u → 0, F(u) ~ 4(√2−1)u². This is exactly the asymptotic that Yi Yu proves
+(zenodo 25065057, Thm 1.1) for H = o(X^{1/4} log X). Yu also proves a
+positive proportion at every fixed u (Thm 1.2), but not the limit law itself.
+In Yu's words, the collision term is of order X at this scale.
+
+`yu_check.py` computes G(n) exactly on 16 windows of 2^22 consecutive n spread
+over [X, 2X] (2^26 values of n per scale, about 1 minute in total). The proportion
+with deficit ≤ u·X^{1/4} log X is:
+
+| u | F(u) | X=2^26 | X=2^29 | X=2^32 | X=2^34 |
+|---|---|---|---|---|---|
+| 0.05 | 0.0041 | 0.0042 | 0.0042 | 0.0040 | 0.0041 |
+| 0.1 | 0.0164 | 0.0161 | 0.0163 | 0.0159 | 0.0163 |
+| 0.2 | 0.0641 | 0.0622 | 0.0626 | 0.0630 | 0.0631 |
+| 0.4 | 0.2326 | 0.2280 | 0.2287 | 0.2306 | 0.2284 |
+| 0.8 | 0.6518 | 0.6513 | 0.6511 | 0.6521 | 0.6478 |
+
+The proportions do not depend on the scale, and they agree with F(u) to
+within 3% (relative). Yu's first-moment formula 4(√2−1)u² is accurate only for
+small u: the ratio of the data to it is 0.98 at u=0.1 and 0.61 at u=0.8. This
+is the difference between counting witnesses and counting n.
+
+**Conjecture.** V(n) has the Rayleigh limit law above. The scaling (deficit
+≍ n^{1/4} log n) is what Yu proves. The conjecture is the shape e^{−v²}.
+
+To prove it with the method of moments, one needs asymptotics, not only
+upper bounds, for the k-th factorial moments of the number of witnesses. At
+this scale the main contribution comes from witnesses with different centres
+s = (p+q)/2. These are averaged correlations of four primes
+s−t, s+t, s+l−t′, s+l+t′. The equal-centre terms are smaller by a factor
+log X (Yu, (9)).
+
+The minima behave in the same way. The heuristic min G/√n ≈ 1 − C(log X)^{3/2}/X^{1/4}
+with C = 1/2 (Malek's equation (1), stated for problem 385) gives, from our
+dyadic records on [2^24, 2^34), empirical constants Ĉ = 0.51, 0.59, 0.57, 0.51,
+0.54, 0.55, 0.57, 0.52, 0.55, 0.62. Malek reports 0.51–0.58 for F(n) − n.
+
 ## Heuristic and context
 
 Witnesses near √n need Q = ⌊n/p⌋+1 to be prime. Counting pairs of primes

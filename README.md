@@ -24,6 +24,28 @@ of problem 385 (see 385/430 in
 [erdos-430-partial](https://github.com/josecox13/erdos-430-partial)). Here
 m lies above n; in 385 it lies below.
 
+## Prior work and what is new here
+
+*Added 23 December 2026 after the
+[review of submission nee63j](https://erdosproblemaday.com/submission/nee63j).*
+The almost-all results below are **not new**:
+
+- Meng Tong, *Erdős problems #385 and #463 for almost all integers*,
+  [hexagon:2611.01517v2](https://hexagonmath.org/2611.01517v2), 1 December
+  2026. For almost all n, G(n) ≥ (1−o(1))√n and D(n) = (1+o(1))√n.
+  This is much stronger than Theorems 2 and 3. It also implies that every
+  density bounded in the table of certified densities is in fact 0.
+- Yi Yu, *Erdős Problem #463: near-extremal counts near √n, positive
+  proportion at scale X^{1/4} log X, and a quadratic prime-pair criterion*,
+  [doi:10.5281/zenodo.25065057](https://doi.org/10.5281/zenodo.25065057),
+  10 December 2026. It studies how often the deficit from √n is small.
+
+According to the review, the bound G(n) < √n and the example
+n = p² − p + 1 (Proposition 1) also appeared in an earlier report of July
+2026. What remains here is the exact computation to 2^34 and elementary,
+self-contained proofs of weaker density statements. We have not refereed
+the preprints above.
+
 ## Witness lemma
 
 Let m be composite with n < m < n + p(m), and put p = p(m). Then m = pQ
@@ -183,7 +205,8 @@ question with c = 1. The medians of G(n)/√n and D(n)/√n increase slowly
 
 Proving G(n) ≥ 1 for all large n is the analogue of problem 430/385, where
 Tao (blog, 19 Aug 2024) explains the parity obstruction. These results do
-not resolve the main question. They give:
+not resolve the main question, and the density results are superseded by
+Tong's preprint (see "Prior work"). They give:
 
 - explicit computations;
 - a sharp trivial bound that forces c = 1;

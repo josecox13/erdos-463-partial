@@ -237,6 +237,36 @@ So B-witnesses sit in bands below the squares s², C-witnesses in bands around t
 bands below the pronic numbers s² − s. For A and B this is Yu's factor geometry
 (his (1)–(2)). The case C is not in Yu: there s − r can be slightly negative.
 
+**Lemma 1 (first moment for C).** For fixed δ > 0 and X^{1/15+δ} ≤ H = o(X^{1/4} log X),
+
+    Σ_{X≤n≤2X} Z_C(n) = (1 + o(1))·M,   M = (√2 − 1)·Y H²/L²,
+
+which is the same main term as Yu's first moment for B (his (5)–(7)).
+
+*Proof.* Write m = pq with p ≤ q primes, s = (p+q)/2, t = (q−p)/2.
+- *Exact count.* By definition, m is counted in Z_C(n) iff m < n, m is composite and
+  m + p(m) − n ≥ r − H. By Lemma 0 only such m = pq occur, with p(m) = p. With k = n − m ≥ 1
+  the condition reads s − t − k ≥ r − H, i.e. t + k ≤ H + (s − r), where r = √(pq + k).
+  Conversely every prime pair and k ≥ 1 with this inequality gives a counted m, since
+  p ≤ q makes p(pq) = p. So, exactly,
+
+      Σ_n Z_C(n) = Σ_{p≤q} #{k ≥ 1 : pq + k ∈ [X, 2X], t + k ≤ H + s − √(pq + k)}.
+
+- *The k-count.* Here s − √(s² − t² + k) = (t² − k)/(s + r), and t, k ≤ 2H by Lemma 0, so
+  |s − r| ≤ (4H² + 2H)/(2√X) ≤ R. Hence the k-count is (H − t)₊ + O(R), and it vanishes unless
+  t ≤ H + R.
+- *Main term.* Σ_{p≤q, pq∈[X,2X]} (H − t)₊ is the sum that Yu evaluates for B. His
+  witnesses have k = m − n and s − r = (t² + k)/(s + r) ∈ [0, R], which gives the same
+  k-count (H − t)₊ + O(R). He shows it is (1 + o(1))M in this range of H.
+- *Errors.* The prime pairs with t ≤ H + R and pq ∈ [X − 2H, 2X] number ≪ YH/L², by the
+  upper-bound sieve for s ± t summed over t (t = 0 gives ≪ Y/L). So the O(R) terms total
+  O(YHR/L²), and O(YHR/L²)/M = O(R/H) = o(1), because R ≪ L² and H ≥ X^{1/15}. The pairs
+  with pq within 2H of X or 2X are the only ones where the condition n ∈ [X, 2X] cuts the
+  k-range. For each t there is at most one such s near each end, because s² ∈ X + t² + [−2H, 2H]
+  has length 4H, less than the gap 2s + 1 between consecutive squares. So they number ≪ H, and they contribute O(H²) = o(M). □
+
+This also gives the C-marginal (ΣZ_C)/X ~ (√2−1)H²/(YL²), the same as for B.
+
 **Theorem 1 (A is not attracted to B or C).** For 2 ≤ H ≤ C₀X^{1/4} log X,
 
     Σ_{X≤n≤2X} Z_A(n) Z_B(n) ≪_{C₀} H⁴/L⁴,
@@ -286,12 +316,8 @@ the same. □
 
     √X·H²/L³ ≪ Σ_{X≤n≤2X} Z_B(n) Z_C(n) ≪ √X·H²/L³ + H⁴/L⁴.
 
-By Yu's first moment (his (5)–(7), stated for A and B), (ΣZ_B)(ΣZ_C)/X ~ (√2−1)² H⁴/L⁴.
-For C the same computation applies: its constraint t + k ≤ H + s − r is the same as B's.
-Per prime pair, #{k ≥ 1 : t + k ≤ H + s − r} differs from (H − t)₊ by O(1 + |s − r|) = O(R),
-and the same O(R) covers the C-specific converse (a model k ≤ H − t is a genuine witness
-only if s − t − k ≥ r − H, where s < r is possible when k > t²). Summed over the ≪ YH/L²
-pairs this is O(YHR), and O(YHR)/M = O(RL²/H) = o(1), exactly as in Yu's (5). So for X^{2/15+δ} ≤ H = o(X^{1/4}(log X)^{1/2})
+By Yu's first moment for B (his (5)–(7)) and Lemma 1 for C, (ΣZ_B)(ΣZ_C)/X ~ (√2−1)² H⁴/L⁴.
+So for X^{2/15+δ} ≤ H = o(X^{1/4}(log X)^{1/2})
 the B–C coincidences exceed the independent prediction by a factor ≍ √X·L/H² → ∞.
 By contrast, Theorem 1 says A–B and A–C coincidences never exceed it by more than a
 constant factor, and vanish for H ≤ cX^{1/4}.

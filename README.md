@@ -494,6 +494,44 @@ Likewise Σ e_B ~ I₂·Σ_t 𝔖(t)(H − t).
   ℓ ≤ 13 model noted above. Running `model.py` itself with ℓ ≤ 97 gives the same
   (1.64 same-centre and 0.42 different-centre at 2^38, against 1.66 and 0.43 for the primes).
 
+**All pair correlations from one profile** (added after b328cq was verified; `fourier.py`).
+Fix n and put y = (s² − n)/H². To leading order the expected B-weight at centre s is a
+function of y alone, and so is the C-weight. By Lemma 0 both are proportional to the same
+profile φ(y) = (1 − √y)/(2√y) on (0, 1): the B-witnesses at s have t² + k = s² − n,
+and #{t : t² ∈ [D − H + t, D]} ≈ (H − √D)/(2√D). Consecutive centres are spaced
+δ = 2√n/H² ≈ 2/(u² log² X) apart in y. For A we use D′ = s² − s − n, which has the same
+profile, but the A-lattice is shifted by δ/2 against the B/C lattice, since s² − s lies halfway
+between (s−1)² and s². Averaging over the phase of n and applying Poisson summation, with
+φ̂(ξ) = ∫₀¹(1 − x)e^{−2πiξx²}dx and g = |φ̂|² (so g(0) = 1/4 and g(ξ) ~ 1/(8|ξ|)), gives:
+- *B–C.* The same-centre part is 4δ∫g, i.e. the centre term computed above with its
+  arithmetic factor 1.15048.
+- *B–C, different centres.* 1 − diff/ind = 4δ∫_{|ξ|<1/(2δ)} g = δ(log(1/δ) + 0.15) + o(δ),
+  the low-frequency energy of the profile.
+- *A–B and A–C.* AB/ind = 1 + 8Σ_{k≥1}(−1)^k g(k/δ) = 1 − δ log 2 + O(δ^{3/2}). The
+  shifted lattice turns the harmonic sum into an alternating one.
+
+Checks, with no fitted parameter. "Cramér" is `model.py` without local factors, which
+isolates the geometry. The primes column is from `decay.py`/`split.py`.
+
+| X | u | 1 − diff/ind: formula | Cramér | Granville ℓ≤13 | AB/ind: formula | Cramér | Granville | primes |
+|---|---|---|---|---|---|---|---|---|
+| 2^30 | 0.1 | 0.734 | 0.763 | 0.781 | 0.696 | 0.694 | 0.725 | 0.734 |
+| 2^38 | 0.1 | 0.579 | 0.596 | 0.623 | 0.801 | 0.810 | 0.834 | 0.835 |
+| 2^46 | 0.1 | 0.468 | 0.475 | 0.506 | 0.860 | 0.875 | 0.887 | – |
+| 2^30 | 0.3 | 0.194 | 0.188 | 0.201 | 0.960 | 0.972 | 0.974 | 0.977 |
+| 2^46 | 0.3 | 0.103 | 0.093 | 0.102 | 0.983 | 0.995 | 0.996 | – |
+| 2^58 | 0.3 | 0.072 | – | 0.069 | 0.989 | – | 1.001 | – |
+
+So, heuristically, with log H ≈ ¼ log X, log(1/δ) ≈ 2 log log X and δ ≈ 2/(u² log² X):
+- *A–B and A–C* approach independence at rate 2 log 2/(u² log² X).
+- *B–C, different centres* approach it at rate ≈ 4 log log X/(u² log² X).
+- *B–C, same centre* is the slowest, at ≈ 1.15048·(log H − 3.49)/((√2 − 1)u² log² X) ≍ 1/(u² log X).
+  So the total B–C excess is dominated by shared centres.
+
+All three tend to 0, which is the independence in the conjecture. Only the same-centre
+term carries an arithmetic constant at leading order; the rest is geometry of the bands
+below squares and pronic numbers.
+
 **What would be needed for a proof.** The method of moments needs asymptotics,
 not only upper bounds, for the joint factorial moments of (Z_A, Z_B, Z_C). At this
 scale the main terms come from different centres. They are averaged correlations

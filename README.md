@@ -503,8 +503,9 @@ and #{t : t² ∈ [D − H + t, D]} ≈ (H − √D)/(2√D). Consecutive centre
 profile, but the A-lattice is shifted by δ/2 against the B/C lattice, since s² − s lies halfway
 between (s−1)² and s². Averaging over the phase of n and applying Poisson summation, with
 φ̂(ξ) = ∫₀¹(1 − x)e^{−2πiξx²}dx and g = |φ̂|² (so g(0) = 1/4 and g(ξ) ~ 1/(8|ξ|)), gives:
-- *B–C.* The same-centre part is 4δ∫g, i.e. the centre term computed above with its
-  arithmetic factor 1.15048.
+- *B–C, same centre.* The diagonal term is 4δ∫g. This integral diverges logarithmically; the
+  profile is valid only down to D ≍ H, which cuts it at |ξ| ≍ H and gives the log H of the
+  same-centre term computed above, with its arithmetic factor 1.15048.
 - *B–C, different centres.* 1 − diff/ind = 4δ∫_{|ξ|<1/(2δ)} g = δ(log(1/δ) + 0.15) + o(δ),
   the low-frequency energy of the profile.
 - *A–B and A–C.* AB/ind = 1 + 8Σ_{k≥1}(−1)^k g(k/δ) = 1 − δ log 2 + O(δ^{3/2}). The

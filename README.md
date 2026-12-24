@@ -442,6 +442,32 @@ from local factors, not from any finer arithmetic.
   None of this contradicts the conjecture, and the data up to 2^38 could not have
   shown the decay.
 
+**Derivation of the same-centre constant** (added after submission b328cq; `theory.py`).
+Assume the Hardy–Littlewood asymptotic for the four primes s ± t, s ± t′, t′ = t + v, on
+average over (t, v). Then the same-centre sum is I₄·S(H), with I_j = Σ_{s∈[Y,√2Y]} (log s)^{−j},
+S(H) = Σ_{t,v} 𝔖(t,v)·N(t,v) and N(t,v) = #{k,k′ ≥ 1 : k + k′ = v(2t+v), k ≤ H − t, k′ ≤ H − t − v}.
+Likewise Σ e_B ~ I₂·Σ_t 𝔖(t)(H − t).
+- *Local factors.* The tuples are symmetric, so they are not Gallagher-generic. At ℓ = 2 the
+  4-tuple {±t, ±t′} has mean local factor 4 and the pair {±t} has mean 2. For odd ℓ the
+  mean over (t, v) mod ℓ is exactly ℓ(ℓ² − 3ℓ + 3)/(ℓ − 1)³ = 1 + (ℓ − 1)^{−3} for the
+  4-tuple (count residues of {±a, ±b}), and exactly 1 for the pair. Hence
+  𝔖̄₄/𝔖̄₂² = ∏_{ℓ>2} (1 + (ℓ − 1)^{−3}) = 1.15048.
+- *Geometry.* Summing N over t at fixed v gives H²v/((2v+1)(v+1)) + O(H), and v runs up to
+  about √(2H). So S(H) = (𝔖̄₄/4)·H²(log H − κ) + o(H²). Numerically κ = 3.488 at H = 3·10⁴,
+  converging slowly (3.446, 3.471, 3.484 at H = 10³, 3·10³, 10⁴).
+- *Prediction.* With I₄X/I₂² ~ Y/(√2 − 1),
+
+      same-centre / independent ~ 1.15048·(log H − κ)/((√2 − 1)u² log² X) ≈ 2.778·(log H − 3.49)/(u² log² X).
+
+  This tends to 0, but only like 1/log X.
+- *Checks.* The exact sums with the local factors of `model.py` (ℓ ≤ 13) agree with
+  `model.py` to within its sampling noise (1.72/1.76 at 2^24, 1.72/1.76 at 2^38,
+  1.53/1.50 at 2^50 for u = 0.1; 0.239/0.243 at 2^38, 0.198/0.198 at 2^50 for u = 0.3).
+  With ℓ ≤ 97 they give 1.67 and 1.64 at 2^30 and 2^38 (u = 0.1), against
+  1.71 ± 0.07 and 1.66 ± 0.08 for the primes. That accounts for the 4–8% excess of the
+  ℓ ≤ 13 model noted above. Running `model.py` itself with ℓ ≤ 97 gives the same
+  (1.64 same-centre and 0.42 different-centre at 2^38, against 1.66 and 0.43 for the primes).
+
 **What would be needed for a proof.** The method of moments needs asymptotics,
 not only upper bounds, for the joint factorial moments of (Z_A, Z_B, Z_C). At this
 scale the main terms come from different centres. They are averaged correlations
